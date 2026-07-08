@@ -1,49 +1,235 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+
+/* ── Lapis Design System — Philosopher's Stone (Dark) ──────────────────── */
+@theme inline {
+  /* Fonts — loaded via next/font/google in layout.tsx */
+  --font-sans:    var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono:    "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  /* Gold / Amber palette */
+  --color-gold-50:  #fffbeb;
+  --color-gold-100: #fef3c7;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-900: #78350f;
+  --color-gold-950: #451a03;
+
+  /* Ruby / Burgundy palette */
+  --color-ruby-50:  #fff1f2;
+  --color-ruby-100: #ffe4e6;
+  --color-ruby-400: #fb7185;
+  --color-ruby-500: #f43f5e;
+  --color-ruby-600: #e11d48;
+  --color-ruby-700: #be123c;
+  --color-ruby-800: #9f1239;
+  --color-ruby-900: #881337;
+  --color-ruby-950: #4c0519;
+
+  /* Status */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger:  #e11d48;
+  --color-info:    #38bdf8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  /* ── Deep warm-dark backgrounds ── */
+  --background:         25 35% 4.5%;   /* #0d0906 — near-black with warmth */
+  --foreground:         33 55% 89%;    /* #f2e2c9 — warm off-white */
+
+  /* ── Card surfaces ── elevated above background */
+  --card:               26 30% 7.5%;   /* #150f09 */
+  --card-foreground:    33 55% 89%;
+
+  --popover:            26 30% 9.5%;
+  --popover-foreground: 33 55% 89%;
+
+  /* ── Gold primary ── */
+  --primary:            38 88% 50%;    /* #e8940d — rich amber-gold */
+  --primary-foreground: 25 35% 4.5%;
+
+  /* ── Secondary / hover ── */
+  --secondary:          26 28% 13%;   /* #211a12 */
+  --secondary-foreground: 33 55% 89%;
+
+  --muted:              26 26% 10%;   /* #1a140d */
+  --muted-foreground:   27 13% 52%;   /* #8d7d6c */
+
+  /* ── Deep ruby accent ── */
+  --accent:             348 62% 28%;   /* #781524 */
+  --accent-foreground:  33 55% 89%;
+
+  --destructive:        0 80% 54%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* ── Borders — warm-dark, gold-tinted ── */
+  --border:             28 24% 15%;   /* #272018 */
+  --input:              26 28% 13%;
+  --ring:               38 88% 50%;   /* gold focus ring */
+
+  --radius: 0.625rem;
+  --sidebar-width:  240px;
+  --topbar-height:  60px;
+
+  /* ── Sidebar — slightly deeper than main ── */
+  --sidebar-bg:           25 35% 3%;    /* #090705 */
+  --sidebar-border:       28 22% 12%;   /* #1e1810 */
+  --sidebar-text:         27 10% 47%;   /* #7e766d */
+  --sidebar-text-active:  33 55% 89%;   /* warm cream */
+  --sidebar-hover-bg:     26 28% 8%;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: hsl(var(--border)); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--primary) / 0.22);
+  color: hsl(var(--foreground));
+}
+
+/* Smooth micro-transitions on color properties only */
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  transition-property: background-color, border-color, color, opacity, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* ── Utilities ────────────────────────────────────────────────────────── */
+
+.text-balance { text-wrap: balance; }
+
+/* Display / serif font utility */
+.font-display { font-family: var(--font-display); }
+
+/* Dark glass — modals/popovers */
+.glass {
+  background: rgba(21, 15, 9, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid hsl(var(--border));
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* Gold gradient — logo, avatars, CTAs */
+.gradient-brand {
+  background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+}
+
+/* Ruby gradient */
+.gradient-ruby {
+  background: linear-gradient(135deg, #be123c 0%, #4c0519 100%);
+}
+
+/* Gold text gradient — luminous on dark backgrounds */
+.gradient-text {
+  background: linear-gradient(135deg, #fcd34d 0%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ruby text gradient */
+.gradient-text-ruby {
+  background: linear-gradient(135deg, #fb7185 0%, #be123c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Elevated card shadow — deep and luxurious */
+.shadow-warm {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.5),
+    0 3px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.shadow-warm-md {
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.6),
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Gold accent glow — premium highlights */
+.glow-gold {
+  box-shadow:
+    0 0 0 1px rgba(245, 158, 11, 0.22),
+    0 4px 20px rgba(180, 83, 9, 0.22);
+}
+
+/* Ambient page glow — subtle background radial */
+.bg-ambient {
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 10%, rgba(180, 83, 9, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 15% 85%, rgba(120, 21, 36, 0.05) 0%, transparent 60%),
+    hsl(var(--background));
+}
+
+/* Shimmer — animated skeleton highlight for "awaiting data" states */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.08)  0%,
+    rgba(245, 158, 11, 0.08) 20%,
+    rgba(245, 158, 11, 0.30) 50%,
+    rgba(245, 158, 11, 0.08) 80%,
+    rgba(245, 158, 11, 0.08) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* Pulsing text — soft breathe for "awaiting" labels */
+@keyframes breathe {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 0.75; }
+}
+
+.breathe {
+  animation: breathe 3s ease-in-out infinite;
 }
