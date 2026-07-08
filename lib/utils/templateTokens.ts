@@ -102,4 +102,6 @@ export function buildMailtoUrl({ to, subject, body }: MailtoOptions): string {
 
 // ── Known tokens (for UI display) ────────────────────────────────────────
 
-export const KNOWN_TOKENS: string[] = TOKEN_MAP.flatMap((t) => [t.patterns[0]]);
+export const KNOWN_TOKENS: string[] = TOKEN_MAP.flatMap((t) =>
+  t.patterns[0] !== undefined ? [t.patterns[0]] : []
+);
