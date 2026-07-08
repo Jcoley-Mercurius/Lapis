@@ -720,7 +720,6 @@ export default function DashboardPage() {
                                 className="w-2 h-2 rounded-full mt-1.5 shrink-0 ring-2"
                                 style={{
                                   background:  isStatus ? "rgba(245,158,11,0.70)" : "rgba(148,163,184,0.45)",
-                                  ringColor:   isStatus ? "rgba(245,158,11,0.15)" : "rgba(255,255,255,0.06)",
                                   // Tailwind ring can't do dynamic colors, use box-shadow
                                   boxShadow: isStatus
                                     ? "0 0 0 3px rgba(245,158,11,0.12)"

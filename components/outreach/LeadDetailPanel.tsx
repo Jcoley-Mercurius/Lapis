@@ -260,7 +260,7 @@ export function LeadDetailPanel({
           return;
         }
         // Default to the first template; user can switch inside the modal
-        setPickedTemplate(data[0]);
+        setPickedTemplate(data[0] ?? null);
       } catch {
         toast.error("Couldn't load templates.");
         return;
@@ -268,7 +268,7 @@ export function LeadDetailPanel({
         setTemplatesLoading(false);
       }
     } else if (templates.length > 0 && !pickedTemplate) {
-      setPickedTemplate(templates[0]);
+      setPickedTemplate(templates[0] ?? null);
     }
     setUseTemplateOpen(true);
   }
